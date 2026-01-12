@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Compass - Analisis Potensi Diri & Katalog MBTI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script src="js/config.js"></script>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body
+    class="text-slate-800 font-sans min-h-screen flex flex-col selection:bg-primary-500 selection:text-white"
+    onload="app.init()"
+  >
+    <div class="bg-mesh"></div>
+
+    <nav
+      class="w-full glass-dark sticky top-0 z-50 transition-all duration-300 shadow-sm border-b border-white/5"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex justify-between items-center h-20">
+          <div
+            class="flex items-center gap-3 cursor-pointer group"
+            onclick="app.reset()"
+          >
+            <div
+              class="relative bg-gradient-to-br from-primary-500 to-secondary-600 text-white p-2.5 rounded-2xl shadow-lg shadow-primary-500/30 group-hover:shadow-primary-500/50 group-hover:scale-105 transition-all duration-300 overflow-hidden"
+            >
+              <i
+                class="ph-bold ph-compass text-2xl relative z-10 transition-transform duration-1000 ease-in-out group-hover:rotate-[360deg]"
+              ></i>
+              <div
+                class="absolute inset-0 bg-white/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity"
+              ></div>
+            </div>
+            <div class="flex flex-col">
+              <span
+                class="font-extrabold text-xl tracking-tight text-white leading-none group-hover:text-primary-200 transition-colors"
+                >Career<span class="text-primary-400">Compass</span></span
+              >
+              <span
+                class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-0.5 group-hover:text-slate-300 transition-colors"
+                >Analisis Potensi Diri</span
+              >
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button
+              onclick="app.showLibrary()"
+              class="hidden md:flex items-center gap-2 px-5 py-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-all font-medium text-sm border border-transparent hover:border-white/10 active:scale-95"
+            >
+              <i class="ph ph-books text-lg"></i>
+              Katalog Tipe
+            </button>
+            <button
+              onclick="app.reset()"
+              class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-500 text-white font-semibold text-sm shadow-lg shadow-primary-600/30 hover:shadow-primary-500/50 transition-all transform active:scale-95 border-t border-white/20 btn-shine"
+            >
+              <i class="ph-bold ph-house"></i>
+              <span class="hidden sm:inline">Home</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main
+      class="flex-grow flex flex-col items-center justify-center p-4 w-full max-w-7xl mx-auto relative z-10 my-4 sm:my-8"
+    >
+      <div
+        id="landing-view"
+        class="text-center py-12 lg:py-24 w-full animate-fade-in-up"
+      >
+        <div
+          class="glass-panel p-8 md:p-16 rounded-[3rem] shadow-2xl shadow-black/20 max-w-5xl mx-auto relative overflow-hidden ring-1 ring-white/30 backdrop-blur-3xl"
+        >
+          <div
+            class="absolute -top-40 -right-40 w-[30rem] h-[30rem] bg-primary-500/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen animate-breathe"
+          ></div>
+          <div
+            class="absolute -bottom-40 -left-40 w-[30rem] h-[30rem] bg-secondary-500/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen animate-breathe"
+            style="animation-delay: 2s"
+          ></div>
+
+          <div class="relative z-10">
+            <h1
+              class="text-5xl md:text-7xl font-extrabold text-slate-900 mb-8 leading-[1.1] tracking-tight drop-shadow-sm"
+            >
+              Temukan Cetak Biru <br />
+              <span class="text-gradient animate-pulse-slow"
+                >Kepribadian & Kariermu</span
+              >
+            </h1>
+
+            <p
+              class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-12 leading-relaxed font-medium"
+            >
+              Bukan sekadar tes biasa. Kami menggunakan pendekatan psikologi
+              modern untuk memetakan kekuatan ke dalam 4 Kelompok Utama: Analis,
+              Diplomat, Pengawal, dan Penjelajah.
+            </p>
+
+            <div
+              class="bg-white/60 backdrop-blur-md rounded-2xl p-6 md:p-8 text-left mb-12 border border-white/50 shadow-inner max-w-3xl mx-auto"
+            >
+              <h3
+                class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2"
+              >
+                <i class="ph-fill ph-info text-primary-500 text-2xl"></i>
+                Panduan Pengisian
+              </h3>
+              <ul
+                class="space-y-3 text-slate-700 text-sm md:text-base font-medium"
+              >
+                <li class="flex items-start gap-3">
+                  <span
+                    class="bg-primary-100 text-primary-700 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold mt-0.5"
+                    >1</span
+                  >
+                  <span
+                    >Luangkan waktumu sejenak. Agar hasil tes akurat dan
+                    bermanfaat, perhatikan panduan singkat ini.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="bg-primary-100 text-primary-700 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold mt-0.5"
+                    >2</span
+                  >
+                  <span
+                    >Tidak ada jawaban yang benar atau salah. Pilih dengan jujur
+                    yang paling mewakili dirimu.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="bg-primary-100 text-primary-700 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold mt-0.5"
+                    >3</span
+                  >
+                  <span
+                    >Tes ini tidak dibatasi waktu. Kerjakan dengan santai dan
+                    nikmati prosesnya. Cari tempat yang nyaman agar kamu bisa
+                    fokus menjawab tanpa gangguan.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="bg-primary-100 text-primary-700 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold mt-0.5"
+                    >4</span
+                  >
+                  <span
+                    >Jika kamu keluar di tengah-tengah, progres akan hilang.
+                    Pastikan kamu menyelesaikannya dalam satu sesi.</span
+                  >
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="bg-primary-100 text-primary-700 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold mt-0.5"
+                    >5</span
+                  >
+                  <span
+                    >Dapatkan laporan hasil tes lengkap setelah kamu menjawab
+                    semua pertanyaan. Selamat mengerjakan!</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="flex flex-col sm:flex-row gap-5 justify-center items-center"
+            >
+              <button
+                onclick="app.startQuiz()"
+                class="btn-shine group relative px-10 py-5 bg-slate-900 text-white font-bold rounded-2xl shadow-xl shadow-slate-900/30 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto overflow-hidden border border-slate-700"
+              >
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-primary-600 to-secondary-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                ></div>
+                <span
+                  class="relative flex items-center justify-center gap-3 text-lg"
+                >
+                  <span id="start-text">Mulai Analisis</span>
+                  <i
+                    class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"
+                  ></i>
+                </span>
+              </button>
+
+              <button
+                onclick="app.showLibrary()"
+                class="px-10 py-5 rounded-2xl bg-white border border-white text-slate-700 font-bold hover:bg-slate-50 hover:border-slate-200 transition-all w-full sm:w-auto flex items-center justify-center gap-2 shadow-lg shadow-slate-200/50 hover:shadow-xl hover:-translate-y-1"
+              >
+                <i class="ph ph-squares-four text-xl text-slate-500"></i>
+                Lihat Semua Tipe
+              </button>
+            </div>
+
+            <div
+              class="mt-16 flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-slate-500 text-xs sm:text-sm font-bold uppercase tracking-widest"
+            >
+              <div
+                class="flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity hover:text-primary-600 cursor-default"
+              >
+                <i class="ph-fill ph-clock text-xl mb-0.5"></i> ±5 Menit
+              </div>
+              <div
+                class="flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity hover:text-secondary-600 cursor-default"
+              >
+                <i class="ph-fill ph-list-checks text-xl mb-0.5"></i> 44
+                Pertanyaan
+              </div>
+              <div
+                class="flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity hover:text-accent-600 cursor-default"
+              >
+                <i class="ph-fill ph-brain text-xl mb-0.5"></i> Basis MBTI
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="quiz-view"
+        class="hidden w-full max-w-3xl mt-4 sm:mt-8 animate-fade-in-up"
+      >
+        <div
+          class="glass-card rounded-2xl p-6 mb-8 shadow-lg border border-white/60 flex items-center justify-between relative z-10"
+        >
+          <div class="flex flex-col w-full mr-10">
+            <div
+              class="flex justify-between text-xs font-bold text-slate-500 uppercase tracking-widest mb-3"
+            >
+              <span>Progres Analisis</span>
+              <span id="progress-text" class="text-primary-600 font-black"
+                >0%</span
+              >
+            </div>
+            <div
+              class="w-full bg-slate-100 rounded-full h-4 overflow-hidden border border-slate-200 shadow-inner"
+            >
+              <div
+                id="progress-bar"
+                class="bg-gradient-to-r from-primary-500 via-secondary-500 to-primary-500 bg-[length:200%_auto] animate-shimmer h-full rounded-full transition-all duration-500 ease-out shadow-[0_0_15px_rgba(14,165,233,0.4)]"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+          <div class="text-right min-w-[70px]">
+            <span
+              id="question-counter-big"
+              class="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-slate-800 to-slate-500 tracking-tighter"
+              >1</span
+            >
+            <span
+              class="text-xs text-slate-400 font-bold block -mt-1 ml-1"
+              id="total-questions"
+              >/ 44</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="glass-panel p-8 md:p-14 rounded-[2.5rem] shadow-2xl relative min-h-[450px] flex flex-col justify-center border border-white/80"
+        >
+          <h2
+            id="question-text"
+            class="text-2xl md:text-4xl font-bold text-slate-800 mb-12 leading-snug text-center tracking-tight"
+          ></h2>
+
+          <div class="grid grid-cols-1 gap-5">
+            <button
+              id="btn-option-a"
+              onclick="app.answer('A')"
+              class="btn-option group relative overflow-hidden w-full text-left p-6 md:p-8 rounded-3xl border-2 border-slate-100 bg-white/80 hover:border-primary-300 hover:shadow-xl hover:shadow-primary-100/50 transition-all backdrop-blur-sm"
+            >
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-primary-50 to-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              ></div>
+              <div class="relative flex items-center gap-6">
+                <div
+                  class="flex-shrink-0 w-14 h-14 rounded-2xl bg-slate-50 text-slate-400 flex items-center justify-center font-bold text-xl transition-all group-hover:bg-primary-500 group-hover:text-white shadow-inner group-hover:shadow-primary-500/30"
+                  id="icon-a"
+                >
+                  A
+                </div>
+                <span
+                  id="option-a-text"
+                  class="text-lg md:text-xl font-semibold text-slate-600 group-hover:text-slate-900 transition-colors"
+                  >Option A</span
+                >
+              </div>
+            </button>
+
+            <button
+              id="btn-option-b"
+              onclick="app.answer('B')"
+              class="btn-option group relative overflow-hidden w-full text-left p-6 md:p-8 rounded-3xl border-2 border-slate-100 bg-white/80 hover:border-secondary-300 hover:shadow-xl hover:shadow-secondary-100/50 transition-all backdrop-blur-sm"
+            >
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-secondary-50 to-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              ></div>
+              <div class="relative flex items-center gap-6">
+                <div
+                  class="flex-shrink-0 w-14 h-14 rounded-2xl bg-slate-50 text-slate-400 flex items-center justify-center font-bold text-xl transition-all group-hover:bg-secondary-500 group-hover:text-white shadow-inner group-hover:shadow-secondary-500/30"
+                  id="icon-b"
+                >
+                  B
+                </div>
+                <span
+                  id="option-b-text"
+                  class="text-lg md:text-xl font-semibold text-slate-600 group-hover:text-slate-900 transition-colors"
+                  >Option B</span
+                >
+              </div>
+            </button>
+          </div>
+
+          <div class="mt-12 flex justify-start">
+            <button
+              id="btn-back"
+              onclick="app.prevQuestion()"
+              class="text-slate-400 hover:text-slate-700 font-bold text-sm flex items-center gap-2 transition-all disabled:opacity-0 px-5 py-3 rounded-xl hover:bg-slate-100/80"
+            >
+              <i class="ph-bold ph-arrow-left"></i>
+              Pertanyaan Sebelumnya
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="library-view" class="hidden w-full animate-fade-in-up pb-20">
+        <div class="text-center mb-16 pt-8">
+          <h2
+            class="text-4xl md:text-5xl font-extrabold text-white mb-4 tracking-tight drop-shadow-sm text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-300"
+          >
+            Katalog Kepribadian
+          </h2>
+          <p
+            class="text-slate-300 text-lg max-w-2xl mx-auto font-medium leading-relaxed"
+          >
+            Jelajahi 16 tipe kepribadian yang dikelompokkan berdasarkan peran
+            strategis dan warna energi mereka.
+          </p>
+        </div>
+
+        <div class="max-w-7xl mx-auto space-y-20" id="library-container"></div>
+
+        <div class="mt-20 text-center">
+          <button
+            onclick="app.reset()"
+            class="group bg-white/5 hover:bg-white/10 text-white font-semibold py-4 px-10 rounded-full transition-all backdrop-blur-md border border-white/10 shadow-lg hover:shadow-white/5 hover:-translate-y-1 active:scale-95"
+          >
+            <span class="flex items-center gap-2">
+              <i class="ph-bold ph-house"></i> Kembali ke Beranda
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="library-modal"
+        class="fixed inset-0 z-[60] hidden"
+        aria-labelledby="modal-title"
+        role="dialog"
+        aria-modal="true"
+      >
+        <div
+          class="fixed inset-0 bg-slate-950/90 backdrop-blur-xl transition-opacity opacity-0"
+          id="modal-backdrop"
+        ></div>
+
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+          <div
+            class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0"
+          >
+            <div
+              class="relative transform overflow-hidden rounded-[2.5rem] bg-white text-left shadow-2xl shadow-black/50 transition-all sm:my-8 sm:w-full sm:max-w-4xl opacity-0 translate-y-8 sm:translate-y-0 sm:scale-95 border border-white/20"
+              id="modal-panel"
+            >
+              <button
+                onclick="app.closeLibraryModal()"
+                class="absolute top-5 right-5 z-20 p-2.5 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors text-slate-500 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400"
+              >
+                <i class="ph-bold ph-x text-xl"></i>
+              </button>
+
+              <div
+                class="max-h-[85vh] overflow-y-auto custom-scrollbar"
+                id="modal-content-inject"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="loading-view"
+        class="hidden fixed inset-0 z-[70] flex flex-col items-center justify-center bg-slate-950/95 backdrop-blur-2xl transition-opacity"
+      >
+        <div class="relative w-40 h-40 mb-10">
+          <div
+            class="absolute inset-0 border-4 border-slate-800 rounded-full"
+          ></div>
+          <div
+            class="absolute inset-0 border-4 border-t-primary-500 border-r-transparent border-b-transparent border-l-transparent rounded-full animate-spin"
+          ></div>
+          <div
+            class="absolute inset-0 flex items-center justify-center animate-pulse"
+          >
+            <i
+              class="ph-fill ph-brain text-5xl text-primary-500 drop-shadow-[0_0_25px_rgba(14,165,233,0.6)]"
+            ></i>
+          </div>
+        </div>
+        <h2 class="text-4xl font-bold text-white mb-3 tracking-tight">
+          Menganalisis Jawaban...
+        </h2>
+        <p class="text-slate-400 font-medium animate-pulse text-lg">
+          Menentukan kelompok kepribadian Anda
+        </p>
+      </div>
+
+      <div
+        id="result-view"
+        class="hidden w-full pb-20 space-y-10 animate-fade-in-up"
+      >
+        <div
+          class="glass-panel p-8 md:p-14 rounded-[3rem] shadow-2xl relative overflow-hidden text-center md:text-left ring-1 ring-white/60"
+        >
+          <div
+            id="result-header-bg"
+            class="absolute top-0 right-0 w-full h-4 opacity-90 blur-sm"
+          ></div>
+
+          <div
+            class="flex flex-col md:flex-row items-center gap-12 relative z-10"
+          >
+            <div class="flex-shrink-0 relative group">
+              <div
+                class="absolute inset-0 bg-gradient-to-br from-white to-slate-300 rounded-full blur-3xl opacity-60 animate-pulse-slow"
+              ></div>
+              <div
+                class="relative w-48 h-48 md:w-60 md:h-60 rounded-full bg-white shadow-[0_20px_50px_-12px_rgba(0,0,0,0.1)] flex items-center justify-center border-[6px] border-white text-9xl md:text-[8rem] animate-float"
+                id="result-emoji"
+              ></div>
+            </div>
+            <div class="flex-grow w-full">
+              <div
+                class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-100/90 backdrop-blur-sm text-slate-600 text-xs font-extrabold tracking-widest mb-6 uppercase border border-slate-200 shadow-sm"
+              >
+                <span
+                  id="result-group-badge"
+                  class="flex items-center gap-2"
+                ></span>
+              </div>
+              <h1
+                class="text-6xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-br from-slate-900 to-slate-500 mb-2 leading-[0.9] tracking-tighter filter drop-shadow-sm"
+                id="result-code"
+              ></h1>
+              <h2
+                id="result-title"
+                class="text-3xl md:text-5xl font-extrabold text-slate-800 mb-6 tracking-tight"
+              ></h2>
+              <p
+                id="work-style-hero"
+                class="text-xl md:text-2xl text-slate-600 italic border-l-[6px] border-slate-300 pl-6 py-2 bg-gradient-to-r from-slate-50 to-transparent rounded-r-2xl font-serif"
+              ></p>
+            </div>
+          </div>
+
+          <div class="mt-14 pt-12 border-t border-slate-200/60 relative z-10">
+            <div
+              class="glass-card rounded-[2rem] p-8 md:p-10 mb-12 border-l-4 border-l-primary-400 bg-gradient-to-br from-white to-slate-50/50"
+            >
+              <h3
+                class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2 uppercase tracking-wide"
+              >
+                <i class="ph-fill ph-sparkle text-amber-400 text-xl"></i>
+                Intisari Kepribadian
+              </h3>
+              <p
+                id="result-summary"
+                class="text-lg md:text-xl leading-relaxed text-slate-700 font-medium"
+              ></p>
+            </div>
+
+            <p
+              id="result-long-desc"
+              class="text-slate-600 leading-relaxed text-lg md:text-xl text-justify md:text-left columns-1 md:columns-2 gap-16 font-medium"
+            ></p>
+          </div>
+
+          <div
+            class="mt-12 pt-12 border-t border-slate-200/60 bg-slate-50/30 -mx-8 md:-mx-14 -mb-8 md:-mb-14 p-8 md:p-14 rounded-b-[3rem] backdrop-blur-sm"
+          >
+            <h3
+              class="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-10 flex items-center gap-3"
+            >
+              <span class="w-8 h-[1px] bg-slate-300"></span>
+              <i class="ph-bold ph-sliders-horizontal"></i> Analisis Dimensi
+              <span class="w-full h-[1px] bg-slate-300"></span>
+            </h3>
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-12"
+              id="dimension-stats-container"
+            ></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="lg:col-span-2 space-y-8">
+            <div
+              class="glass-card rounded-[2.5rem] p-8 md:p-12 shadow-lg hover:shadow-xl transition-shadow duration-500"
+            >
+              <h3
+                class="text-2xl font-bold text-slate-900 mb-10 flex items-center gap-4"
+              >
+                <span
+                  class="p-3 bg-blue-50 text-blue-600 rounded-2xl shadow-sm border border-blue-100"
+                  ><i class="ph-fill ph-briefcase text-2xl"></i
+                ></span>
+                Dimensi Karier & Profesi
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div id="career-traits-container"></div>
+                <div>
+                  <div class="mb-10">
+                    <h4
+                      class="font-bold text-xs text-slate-400 uppercase tracking-wider mb-5 flex items-center gap-2"
+                    >
+                      <i class="ph-bold ph-star text-amber-400"></i> Rekomendasi
+                      Profesi
+                    </h4>
+                    <div id="career-ideas" class="flex flex-wrap gap-2.5"></div>
+                  </div>
+                  <div
+                    class="bg-slate-50/80 p-8 rounded-3xl border border-slate-200/60 shadow-inner"
+                  >
+                    <h4
+                      class="font-bold text-xs text-slate-400 uppercase tracking-wider mb-4"
+                    >
+                      Kekuatan Utama
+                    </h4>
+                    <ul
+                      id="career-strengths"
+                      class="text-sm text-slate-700 space-y-3 list-none font-semibold"
+                    ></ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="glass-card rounded-[2.5rem] p-8 md:p-12 shadow-lg hover:shadow-xl transition-shadow duration-500"
+            >
+              <h3
+                class="text-2xl font-bold text-slate-900 mb-8 flex items-center gap-4"
+              >
+                <span
+                  class="p-3 bg-pink-50 text-pink-600 rounded-2xl shadow-sm border border-pink-100"
+                  ><i class="ph-fill ph-heart text-2xl"></i
+                ></span>
+                Hubungan & Interaksi Sosial
+              </h3>
+              <p
+                id="rel-desc"
+                class="text-slate-700 mb-10 italic bg-gradient-to-r from-pink-50/80 to-transparent p-6 rounded-2xl border-l-4 border-pink-400 text-lg shadow-sm"
+              ></p>
+              <div
+                id="rel-traits-container"
+                class="grid grid-cols-1 md:grid-cols-2 gap-10"
+              ></div>
+            </div>
+          </div>
+
+          <div
+            class="bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white rounded-[2.5rem] p-8 md:p-12 shadow-2xl relative overflow-hidden h-fit ring-1 ring-white/10"
+          >
+            <div
+              class="absolute top-0 right-0 w-72 h-72 bg-primary-600 rounded-full blur-[100px] opacity-30 -mr-20 -mt-20 animate-pulse-slow"
+            ></div>
+            <div
+              class="absolute bottom-0 left-0 w-72 h-72 bg-secondary-600 rounded-full blur-[100px] opacity-30 -ml-20 -mb-20 animate-pulse-slow"
+              style="animation-delay: 2s"
+            ></div>
+
+            <h3
+              class="text-2xl font-bold mb-10 relative z-10 flex items-center gap-4"
+            >
+              <span
+                class="p-3 bg-white/10 rounded-2xl backdrop-blur-md shadow-inner border border-white/10"
+                ><i class="ph-fill ph-lightning text-yellow-400 text-2xl"></i
+              ></span>
+              Energi & Mental
+            </h3>
+
+            <div
+              id="growth-traits-container"
+              class="space-y-10 relative z-10 mb-12"
+            ></div>
+
+            <div
+              class="space-y-10 relative z-10 border-t border-white/10 pt-10"
+            >
+              <div>
+                <h4
+                  class="font-bold text-xs text-emerald-400 uppercase tracking-wider mb-4 flex items-center gap-2"
+                >
+                  <i class="ph-bold ph-battery-charging text-lg"></i> Penambah
+                  Energi
+                </h4>
+                <ul
+                  id="energy-givers"
+                  class="text-sm text-slate-300 space-y-3 font-medium"
+                ></ul>
+              </div>
+              <div>
+                <h4
+                  class="font-bold text-xs text-rose-400 uppercase tracking-wider mb-4 flex items-center gap-2"
+                >
+                  <i class="ph-bold ph-battery-warning text-lg"></i> Penguras
+                  Energi
+                </h4>
+                <ul
+                  id="energy-drainers"
+                  class="text-sm text-slate-300 space-y-3 font-medium"
+                ></ul>
+              </div>
+              <div>
+                <h4
+                  class="font-bold text-xs text-amber-400 uppercase tracking-wider mb-4 flex items-center gap-2"
+                >
+                  <i class="ph-bold ph-trend-up text-lg"></i> Ruang Evolusi
+                </h4>
+                <ul
+                  id="growth-weaknesses"
+                  class="text-sm text-slate-300 space-y-3 font-medium"
+                ></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="flex flex-col sm:flex-row gap-5 justify-center items-center pt-12 border-t border-slate-200/30 no-print"
+        >
+          <button
+            onclick="window.print()"
+            class="px-8 py-4 rounded-2xl border-2 border-slate-200 bg-white/50 backdrop-blur-sm text-slate-600 font-bold hover:bg-white hover:border-primary-300 hover:text-primary-600 transition-all flex items-center gap-2 group shadow-sm hover:-translate-y-1"
+          >
+            <i
+              class="ph-bold ph-printer group-hover:scale-110 transition-transform"
+            ></i>
+            Simpan PDF
+          </button>
+          <button
+            onclick="app.showLibrary()"
+            class="px-8 py-4 rounded-2xl border-2 border-slate-200 bg-white/50 backdrop-blur-sm text-slate-600 font-bold hover:bg-white hover:border-secondary-300 hover:text-secondary-600 transition-all flex items-center gap-2 group shadow-sm hover:-translate-y-1"
+          >
+            <i
+              class="ph-bold ph-squares-four group-hover:scale-110 transition-transform"
+            ></i>
+            Lihat Semua Tipe
+          </button>
+          <button
+            onclick="app.reset()"
+            class="btn-shine px-8 py-4 rounded-2xl bg-gradient-to-r from-primary-600 to-primary-500 text-white font-bold hover:shadow-xl hover:shadow-primary-500/30 transition-all flex items-center gap-2 group shadow-lg transform hover:-translate-y-1"
+          >
+            <i
+              class="ph-bold ph-arrow-counter-clockwise group-hover:-rotate-180 transition-transform duration-500"
+            ></i>
+            Mulai Ulang Tes
+          </button>
+        </div>
+        <footer
+          class="text-center text-slate-500 text-sm py-12 font-medium opacity-60 hover:opacity-100 transition-opacity"
+        >
+          &copy; 2026 Career Compass Pro. Project Inovasi Teknologi.
+        </footer>
+      </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
